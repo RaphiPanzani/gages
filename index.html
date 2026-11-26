@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gages · Le jeu</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Rubik:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./"><b>G</b>Gages</a>
+    <nav class="onglets" aria-label="Pages">
+      <a href="./" aria-current="page">Cette semaine</a>
+      <a href="stats.html">Historique</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Qui va <em>oser</em> cette semaine ?</h1>
+    <div class="semaine-ligne">
+      <span class="pastille" id="semaine">Semaine…</span>
+      <span class="pastille" id="reset">Remise à zéro jeudi 6 h</span>
+      <label class="moi">Je suis
+        <select id="moi"><option value="">…</option></select>
+      </label>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-scores">
+    <h2 id="t-scores" class="sr">Scores de la semaine</h2>
+    <div class="scores" id="scores"><p class="chargement">Chargement…</p></div>
+  </section>
+
+  <section class="section" aria-labelledby="t-pioche">
+    <div class="section-tete">
+      <h2 id="t-pioche">Tirer un gage</h2>
+      <span class="muted" id="pioche-total"></span>
+    </div>
+    <div class="pioche" id="pioche"></div>
+    <p class="muted" style="font-size:14px">Un gage tiré sort de la pioche pour toujours. Le premier qui le réussit prend les points.</p>
+  </section>
+
+  <section class="section" aria-labelledby="t-cours">
+    <div class="section-tete">
+      <h2 id="t-cours">Gages en jeu</h2>
+      <span class="muted" id="cours-nb"></span>
+    </div>
+    <ul class="liste" id="cours"></ul>
+  </section>
+
+  <section class="section" aria-labelledby="t-boite">
+    <h2 id="t-boite">Boîte à gages custom</h2>
+    <form class="boite" id="boite">
+      <label for="custom-texte">Propose un gage pour cette semaine. Il rapporte 1 point et seuls les autres peuvent le valider.</label>
+      <textarea id="custom-texte" maxlength="300" required placeholder="Ex. : Demander au prof de SVT son animal préféré en levant la main"></textarea>
+      <div class="ligne">
+        <label class="moi">Proposé par
+          <select id="custom-auteur"></select>
+        </label>
+        <button class="btn primaire" type="submit">Ajouter le gage</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="t-fil">
+    <div class="section-tete">
+      <h2 id="t-fil">Réussis cette semaine</h2>
+      <span class="muted" id="fil-nb"></span>
+    </div>
+    <div class="carte"><ul class="fil" id="fil"></ul></div>
+  </section>
+
+  <section class="section" aria-labelledby="t-bilan">
+    <div class="section-tete">
+      <h2 id="t-bilan">Bilan de la semaine dernière</h2>
+      <a href="stats.html" class="muted">Tout l'historique →</a>
+    </div>
+    <div class="carte" id="bilan"></div>
+  </section>
+
+  <section class="regles carte" aria-labelledby="t-regles">
+    <h3 id="t-regles">Les règles</h3>
+    <ul>
+      <li>Difficile = 1 point, Super méga dur = 2 points, Enfer sur terre = 3 points, gage custom = 1 point.</li>
+      <li>Un gage ne peut être validé que par une seule personne. Les autres doivent l'avoir vu (ou avoir une preuve).</li>
+      <li>Les scores repartent à zéro chaque jeudi à 6 h. Le bilan de la semaine est publié ici et dans l'historique.</li>
+      <li>Un gage trop nul ou qui pose problème ? On le passe : il disparaît et ne rapporte rien à personne.</li>
+      <li>La honte, c'est pour celui qui fait le gage. On ne se moque de personne, on ne filme pas les gens sans leur accord, rien de dangereux ni d'illégal, et si un adulte dit stop, on arrête.</li>
+    </ul>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/commun.js"></script>
+<script src="assets/jeu.js"></script>
+</body>
+</html>

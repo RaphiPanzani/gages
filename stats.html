@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gages · Historique</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Rubik:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./"><b>G</b>Gages</a>
+    <nav class="onglets" aria-label="Pages">
+      <a href="./">Cette semaine</a>
+      <a href="stats.html" aria-current="page">Historique</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Le <em>palmarès</em></h1>
+    <p class="muted">Toutes les semaines depuis le début. Une nouvelle semaine s'ajoute chaque jeudi à 6 h.</p>
+  </section>
+
+  <div class="kpis" id="kpis"><p class="chargement">Chargement…</p></div>
+
+  <section class="section" aria-labelledby="t-classement">
+    <h2 id="t-classement">Classement général</h2>
+    <div class="scores" id="classement"></div>
+  </section>
+
+  <section class="carte" aria-labelledby="t-semaines">
+    <h3 id="t-semaines">Points par semaine</h3>
+    <div class="legende" id="leg-joueurs"></div>
+    <div class="graph haut"><canvas id="g-semaines" role="img" aria-label="Points de chaque joueur, semaine par semaine"></canvas></div>
+  </section>
+
+  <section class="carte" aria-labelledby="t-cumul">
+    <h3 id="t-cumul">La course au total</h3>
+    <div class="legende" id="leg-joueurs-2"></div>
+    <div class="graph haut"><canvas id="g-cumul" role="img" aria-label="Points cumulés de chaque joueur au fil des semaines"></canvas></div>
+  </section>
+
+  <div class="grille2">
+    <section class="carte" aria-labelledby="t-niveaux">
+      <h3 id="t-niveaux">Gages réussis par niveau</h3>
+      <div class="legende" id="leg-niveaux"></div>
+      <div class="graph"><canvas id="g-niveaux" role="img" aria-label="Nombre de gages réussis par joueur et par niveau"></canvas></div>
+    </section>
+    <section class="carte" aria-labelledby="t-victoires">
+      <h3 id="t-victoires">Semaines gagnées</h3>
+      <p class="muted" style="font-size:13px">Les égalités comptent pour chaque gagnant.</p>
+      <div class="graph"><canvas id="g-victoires" role="img" aria-label="Nombre de semaines gagnées par joueur"></canvas></div>
+    </section>
+  </div>
+
+  <section class="carte" aria-labelledby="t-tableau">
+    <h3 id="t-tableau">Semaine par semaine</h3>
+    <div class="tableau-wrap"><table id="tableau"></table></div>
+  </section>
+
+  <section class="section" aria-labelledby="t-enfer">
+    <h2 id="t-enfer">Le mur de l'Enfer</h2>
+    <p class="muted">Tous les gages « Enfer sur terre » réussis. Respect.</p>
+    <ul class="liste" id="enfer"></ul>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/commun.js"></script>
+<script src="assets/stats.js"></script>
+</body>
+</html>
