@@ -159,6 +159,18 @@ begin
   return n;
 end $$;
 
+-- Vider la pioche (gages pas encore tirés) avant d'en importer une nouvelle.
+-- L'historique (gages tirés, faits ou passés) n'est pas touché.
+create or replace function vider_pioche(p_code text)
+returns int language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  perform _verifier(p_code);
+  delete from gages where statut = 'pool';
+  get diagnostics n = row_count;
+  return n;
+end $$;
+
 -- =========================================================================
 -- RÉGLAGES : remplace le code et les prénoms avant de lancer.
 -- =========================================================================
